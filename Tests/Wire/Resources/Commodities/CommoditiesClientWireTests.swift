@@ -1,0 +1,488 @@
+import Foundation
+import Testing
+import Api
+
+@Suite("CommoditiesClient Wire Tests") struct CommoditiesClientWireTests {
+    @Test func getQuotes1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "symbol": "symbol",
+                      "ask": 1.23456,
+                      "bid": 1.23456,
+                      "mid": 1.23456,
+                      "timestamp": 1704882030
+                    }
+                  ]
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = LastQuotes(
+            items: [
+                LastQuote(
+                    symbol: "symbol",
+                    ask: 1.23456,
+                    bid: 1.23456,
+                    mid: 1.23456,
+                    timestamp: 1704882030
+                )
+            ]
+        )
+        let response = try await client.commodities.getQuotes(
+            symbols: "symbols",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getQuotes2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "symbol": "symbol",
+                      "ask": 1.1,
+                      "bid": 1.1,
+                      "mid": 1.1,
+                      "timestamp": 1
+                    },
+                    {
+                      "symbol": "symbol",
+                      "ask": 1.1,
+                      "bid": 1.1,
+                      "mid": 1.1,
+                      "timestamp": 1
+                    }
+                  ]
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = LastQuotes(
+            items: [
+                LastQuote(
+                    symbol: "symbol",
+                    ask: 1.1,
+                    bid: 1.1,
+                    mid: 1.1,
+                    timestamp: 1
+                ),
+                LastQuote(
+                    symbol: "symbol",
+                    ask: 1.1,
+                    bid: 1.1,
+                    mid: 1.1,
+                    timestamp: 1
+                )
+            ]
+        )
+        let response = try await client.commodities.getQuotes(
+            symbols: "symbols",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getQuote1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "symbol": "string",
+                  "ask": 1.23456,
+                  "bid": 1.23456,
+                  "mid": 1.23456,
+                  "timestamp": 1704882030
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = LastQuote(
+            symbol: "string",
+            ask: 1.23456,
+            bid: 1.23456,
+            mid: 1.23456,
+            timestamp: 1704882030
+        )
+        let response = try await client.commodities.getQuote(
+            symbol: "GOLD",
+            precision: 2,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getQuote2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "symbol": "symbol",
+                  "ask": 1.1,
+                  "bid": 1.1,
+                  "mid": 1.1,
+                  "timestamp": 1
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = LastQuote(
+            symbol: "symbol",
+            ask: 1.1,
+            bid: 1.1,
+            mid: 1.1,
+            timestamp: 1
+        )
+        let response = try await client.commodities.getQuote(
+            symbol: "symbol",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getSymbols1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "symbol": "symbol",
+                      "name": "name"
+                    }
+                  ],
+                  "total": 1,
+                  "current_page": "current_page",
+                  "current_page_backwards": "current_page_backwards",
+                  "previous_page": "previous_page",
+                  "next_page": "next_page"
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CursorPageTCustomizedSymbolsOutFull(
+            items: [
+                SymbolsOutFull(
+                    symbol: "symbol",
+                    name: "name"
+                )
+            ],
+            total: Optional(Nullable<Int>.value(1)),
+            currentPage: Optional(Nullable<String>.value("current_page")),
+            currentPageBackwards: Optional(Nullable<String>.value("current_page_backwards")),
+            previousPage: Optional(Nullable<String>.value("previous_page")),
+            nextPage: Optional(Nullable<String>.value("next_page"))
+        )
+        let response = try await client.commodities.getSymbols(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getSymbols2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "symbol": "symbol",
+                      "name": "name"
+                    },
+                    {
+                      "symbol": "symbol",
+                      "name": "name"
+                    }
+                  ],
+                  "total": 1,
+                  "current_page": "current_page",
+                  "current_page_backwards": "current_page_backwards",
+                  "previous_page": "previous_page",
+                  "next_page": "next_page"
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CursorPageTCustomizedSymbolsOutFull(
+            items: [
+                SymbolsOutFull(
+                    symbol: "symbol",
+                    name: "name"
+                ),
+                SymbolsOutFull(
+                    symbol: "symbol",
+                    name: "name"
+                )
+            ],
+            total: Optional(Nullable<Int>.value(1)),
+            currentPage: Optional(Nullable<String>.value("current_page")),
+            currentPageBackwards: Optional(Nullable<String>.value("current_page_backwards")),
+            previousPage: Optional(Nullable<String>.value("previous_page")),
+            nextPage: Optional(Nullable<String>.value("next_page"))
+        )
+        let response = try await client.commodities.getSymbols(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getInsights1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "timestamp": 1704882030,
+                      "content": "content",
+                      "meta_data": {}
+                    }
+                  ],
+                  "total": 1,
+                  "current_page": "current_page",
+                  "current_page_backwards": "current_page_backwards",
+                  "previous_page": "previous_page",
+                  "next_page": "next_page"
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CursorPageTCustomizedNewsOut(
+            items: [
+                NewsOut(
+                    timestamp: 1704882030,
+                    content: "content",
+                    metaData: NewsMetaData(
+
+                    )
+                )
+            ],
+            total: Optional(Nullable<Int>.value(1)),
+            currentPage: Optional(Nullable<String>.value("current_page")),
+            currentPageBackwards: Optional(Nullable<String>.value("current_page_backwards")),
+            previousPage: Optional(Nullable<String>.value("previous_page")),
+            nextPage: Optional(Nullable<String>.value("next_page"))
+        )
+        let response = try await client.commodities.getInsights(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getInsights2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "timestamp": 1,
+                      "content": "content",
+                      "meta_data": {
+                        "markets": [
+                          "markets",
+                          "markets"
+                        ],
+                        "tickets": [
+                          "tickets",
+                          "tickets"
+                        ],
+                        "hashtags": [
+                          "hashtags",
+                          "hashtags"
+                        ]
+                      }
+                    },
+                    {
+                      "timestamp": 1,
+                      "content": "content",
+                      "meta_data": {
+                        "markets": [
+                          "markets",
+                          "markets"
+                        ],
+                        "tickets": [
+                          "tickets",
+                          "tickets"
+                        ],
+                        "hashtags": [
+                          "hashtags",
+                          "hashtags"
+                        ]
+                      }
+                    }
+                  ],
+                  "total": 1,
+                  "current_page": "current_page",
+                  "current_page_backwards": "current_page_backwards",
+                  "previous_page": "previous_page",
+                  "next_page": "next_page"
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CursorPageTCustomizedNewsOut(
+            items: [
+                NewsOut(
+                    timestamp: 1,
+                    content: "content",
+                    metaData: NewsMetaData(
+                        markets: Optional([
+                            "markets",
+                            "markets"
+                        ]),
+                        tickets: Optional([
+                            "tickets",
+                            "tickets"
+                        ]),
+                        hashtags: Optional([
+                            "hashtags",
+                            "hashtags"
+                        ])
+                    )
+                ),
+                NewsOut(
+                    timestamp: 1,
+                    content: "content",
+                    metaData: NewsMetaData(
+                        markets: Optional([
+                            "markets",
+                            "markets"
+                        ]),
+                        tickets: Optional([
+                            "tickets",
+                            "tickets"
+                        ]),
+                        hashtags: Optional([
+                            "hashtags",
+                            "hashtags"
+                        ])
+                    )
+                )
+            ],
+            total: Optional(Nullable<Int>.value(1)),
+            currentPage: Optional(Nullable<String>.value("current_page")),
+            currentPageBackwards: Optional(Nullable<String>.value("current_page_backwards")),
+            previousPage: Optional(Nullable<String>.value("previous_page")),
+            nextPage: Optional(Nullable<String>.value("next_page"))
+        )
+        let response = try await client.commodities.getInsights(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getTypes1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "symbol": "symbol"
+                    }
+                  ]
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CommodityTypesList(
+            items: [
+                CommodityTypeObj(
+                    symbol: "symbol"
+                )
+            ]
+        )
+        let response = try await client.commodities.getTypes(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getTypes2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "symbol": "symbol"
+                    },
+                    {
+                      "symbol": "symbol"
+                    }
+                  ]
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CommodityTypesList(
+            items: [
+                CommodityTypeObj(
+                    symbol: "symbol"
+                ),
+                CommodityTypeObj(
+                    symbol: "symbol"
+                )
+            ]
+        )
+        let response = try await client.commodities.getTypes(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+}
