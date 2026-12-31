@@ -213,7 +213,10 @@ import Api
 private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
-    _ = try await client.currencies.getQuotes(symbols: "symbols")
+    _ = try await client.currencies.getQuotes(
+        symbols: "EURUSD,GBPUSD",
+        precision: 4
+    )
 }
 
 try await main()
@@ -293,7 +296,7 @@ private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
     _ = try await client.currencies.getQuote(
-        symbol: "EUR-USD",
+        symbol: "EURUSD",
         precision: 4
     )
 }
@@ -523,6 +526,213 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.currencies.<a href="/Sources/Resources/Currencies/CurrenciesClient.swift">getHistoricalOhlc</a>(symbol: String, resolution: HistoricalDataResolution, start: Int, end: Int, requestOptions: RequestOptions?) -> HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(apiKey: "<value>")
+
+    _ = try await client.currencies.getHistoricalOhlc(
+        symbol: "EURUSD",
+        resolution: .value86400,
+        start: 1797206400,
+        end: 1797552000
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.currencies.<a href="/Sources/Resources/Currencies/CurrenciesClient.swift">getHistoricalTicks</a>(symbol: String, start: Int, end: Int, cursor: String?, limit: Int?, requestOptions: RequestOptions?) -> CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(apiKey: "<value>")
+
+    _ = try await client.currencies.getHistoricalTicks(
+        symbol: "EURUSD",
+        start: 1797345000,
+        end: 1797345060
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String?` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Int?` — The number of ticks per page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## crypto
 <details><summary><code>client.crypto.<a href="/Sources/Resources/Crypto/CryptoClient.swift">convert</a>(from: String, to: String, amount: Double?, precision: Int?, requestOptions: RequestOptions?) -> CryptoConversion</code></summary>
 <dl>
@@ -719,7 +929,7 @@ private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
     _ = try await client.crypto.getQuotes(
-        symbols: "BTC-USD,ETH-USD",
+        symbols: "BTCUSD,SOLUSD",
         precision: 2
     )
 }
@@ -801,7 +1011,7 @@ private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
     _ = try await client.crypto.getQuote(
-        symbol: "BTC-USD",
+        symbol: "BTCUSD",
         precision: 2
     )
 }
@@ -1031,6 +1241,213 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.crypto.<a href="/Sources/Resources/Crypto/CryptoClient.swift">getHistoricalOhlc</a>(symbol: String, resolution: HistoricalDataResolution, start: Int, end: Int, requestOptions: RequestOptions?) -> HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(apiKey: "<value>")
+
+    _ = try await client.crypto.getHistoricalOhlc(
+        symbol: "BTCUSD",
+        resolution: .value86400,
+        start: 1797206400,
+        end: 1797552000
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.crypto.<a href="/Sources/Resources/Crypto/CryptoClient.swift">getHistoricalTicks</a>(symbol: String, start: Int, end: Int, cursor: String?, limit: Int?, requestOptions: RequestOptions?) -> CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(apiKey: "<value>")
+
+    _ = try await client.crypto.getHistoricalTicks(
+        symbol: "BTCUSD",
+        start: 1797345000,
+        end: 1797345060
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String?` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Int?` — The number of ticks per page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## indices
 <details><summary><code>client.indices.<a href="/Sources/Resources/Indices/IndicesClient.swift">getQuotes</a>(symbols: String, precision: Int?, requestOptions: RequestOptions?) -> LastQuotes</code></summary>
 <dl>
@@ -1065,7 +1482,10 @@ import Api
 private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
-    _ = try await client.indices.getQuotes(symbols: "symbols")
+    _ = try await client.indices.getQuotes(
+        symbols: "SP500,NAS100",
+        precision: 2
+    )
 }
 
 try await main()
@@ -1145,7 +1565,7 @@ private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
     _ = try await client.indices.getQuote(
-        symbol: "DJI",
+        symbol: "SP500",
         precision: 2
     )
 }
@@ -1375,6 +1795,213 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.indices.<a href="/Sources/Resources/Indices/IndicesClient.swift">getHistoricalOhlc</a>(symbol: String, resolution: HistoricalDataResolution, start: Int, end: Int, requestOptions: RequestOptions?) -> HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(apiKey: "<value>")
+
+    _ = try await client.indices.getHistoricalOhlc(
+        symbol: "SP500",
+        resolution: .value86400,
+        start: 1797206400,
+        end: 1797552000
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.indices.<a href="/Sources/Resources/Indices/IndicesClient.swift">getHistoricalTicks</a>(symbol: String, start: Int, end: Int, cursor: String?, limit: Int?, requestOptions: RequestOptions?) -> CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(apiKey: "<value>")
+
+    _ = try await client.indices.getHistoricalTicks(
+        symbol: "SP500",
+        start: 1797345000,
+        end: 1797345060
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String?` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Int?` — The number of ticks per page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## stocks
 <details><summary><code>client.stocks.<a href="/Sources/Resources/Stocks/StocksClient.swift">getQuotes</a>(symbols: String, precision: Int?, requestOptions: RequestOptions?) -> LastQuotes</code></summary>
 <dl>
@@ -1409,7 +2036,10 @@ import Api
 private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
-    _ = try await client.stocks.getQuotes(symbols: "symbols")
+    _ = try await client.stocks.getQuotes(
+        symbols: "AAPL,MSFT",
+        precision: 2
+    )
 }
 
 try await main()
@@ -1488,7 +2118,10 @@ import Api
 private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
-    _ = try await client.stocks.getQuote(symbol: "symbol")
+    _ = try await client.stocks.getQuote(
+        symbol: "AAPL",
+        precision: 2
+    )
 }
 
 try await main()
@@ -2047,8 +2680,8 @@ private func main() async throws {
 
     _ = try await client.stocks.getMarketHolidays(
         mic: "XNYS",
-        start: CalendarDate("2026-02-17")!,
-        end: CalendarDate("2026-02-24")!
+        start: CalendarDate("2026-02-20")!,
+        end: CalendarDate("2026-02-27")!
     )
 }
 
@@ -2194,10 +2827,10 @@ private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
     _ = try await client.stocks.getHistoricalOhlc(
-        symbol: "symbol",
-        resolution: .value5,
-        start: 1,
-        end: 1
+        symbol: "AAPL",
+        resolution: .value86400,
+        start: 1797206400,
+        end: 1797552000
     )
 }
 
@@ -2294,9 +2927,9 @@ private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
     _ = try await client.stocks.getHistoricalTicks(
-        symbol: "symbol",
-        start: 1,
-        end: 1
+        symbol: "AAPL",
+        start: 1797345000,
+        end: 1797345060
     )
 }
 
@@ -2401,7 +3034,10 @@ import Api
 private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
-    _ = try await client.commodities.getQuotes(symbols: "symbols")
+    _ = try await client.commodities.getQuotes(
+        symbols: "GOLD,BRENT",
+        precision: 2
+    )
 }
 
 try await main()
@@ -2758,6 +3394,213 @@ try await main()
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.<a href="/Sources/Resources/Commodities/CommoditiesClient.swift">getHistoricalOhlc</a>(symbol: String, resolution: HistoricalDataResolution, start: Int, end: Int, requestOptions: RequestOptions?) -> HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(apiKey: "<value>")
+
+    _ = try await client.commodities.getHistoricalOhlc(
+        symbol: "GOLD",
+        resolution: .value86400,
+        start: 1797206400,
+        end: 1797552000
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.<a href="/Sources/Resources/Commodities/CommoditiesClient.swift">getHistoricalTicks</a>(symbol: String, start: Int, end: Int, cursor: String?, limit: Int?, requestOptions: RequestOptions?) -> CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = ApiClient(apiKey: "<value>")
+
+    _ = try await client.commodities.getHistoricalTicks(
+        symbol: "GOLD",
+        start: 1797345000,
+        end: 1797345060
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `Int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String?` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Int?` — The number of ticks per page.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>

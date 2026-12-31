@@ -84,4 +84,46 @@ public final class IndicesClient: Sendable {
             responseType: CursorPageTCustomizedNewsOut.self
         )
     }
+
+    /// Get historical OHLC candles for a symbol in a selected resolution and time range.
+    ///
+    /// - Parameter resolution: Resolution in seconds.
+    /// - Parameter start: Unix timestamp (inclusive).
+    /// - Parameter end: Unix timestamp (exclusive).
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func getHistoricalOhlc(symbol: String, resolution: HistoricalDataResolution, start: Int, end: Int, requestOptions: RequestOptions? = nil) async throws -> HistoricalOhlcResponse {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/indices/\(symbol)/ohlc",
+            queryParams: [
+                "resolution": .string(resolution.rawValue), 
+                "start": .int(start), 
+                "end": .int(end)
+            ],
+            requestOptions: requestOptions,
+            responseType: HistoricalOhlcResponse.self
+        )
+    }
+
+    /// Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+    ///
+    /// - Parameter start: Unix timestamp (inclusive).
+    /// - Parameter end: Unix timestamp (exclusive).
+    /// - Parameter cursor: Cursor for the next page
+    /// - Parameter limit: The number of ticks per page.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func getHistoricalTicks(symbol: String, start: Int, end: Int, cursor: String? = nil, limit: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> CursorPageTCustomizedHistoricalRawTick {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/indices/\(symbol)/ticks",
+            queryParams: [
+                "start": .int(start), 
+                "end": .int(end), 
+                "cursor": cursor.map { .string($0) }, 
+                "limit": limit.map { .int($0) }
+            ],
+            requestOptions: requestOptions,
+            responseType: CursorPageTCustomizedHistoricalRawTick.self
+        )
+    }
 }

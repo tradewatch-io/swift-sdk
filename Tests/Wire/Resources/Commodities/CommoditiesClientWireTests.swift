@@ -11,7 +11,7 @@ import Api
                 {
                   "items": [
                     {
-                      "symbol": "symbol",
+                      "symbol": "string",
                       "ask": 1.23456,
                       "bid": 1.23456,
                       "mid": 1.23456,
@@ -30,7 +30,7 @@ import Api
         let expectedResponse = LastQuotes(
             items: [
                 LastQuote(
-                    symbol: "symbol",
+                    symbol: "string",
                     ask: 1.23456,
                     bid: 1.23456,
                     mid: 1.23456,
@@ -39,7 +39,8 @@ import Api
             ]
         )
         let response = try await client.commodities.getQuotes(
-            symbols: "symbols",
+            symbols: "GOLD,BRENT",
+            precision: 2,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -483,6 +484,248 @@ import Api
             ]
         )
         let response = try await client.commodities.getTypes(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getHistoricalOhlc1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "symbol": "string",
+                  "resolution": "string",
+                  "items": [
+                    {
+                      "time": 0,
+                      "open_ask": 0,
+                      "high_ask": 0,
+                      "low_ask": 0,
+                      "close_ask": 0,
+                      "open_bid": 0,
+                      "high_bid": 0,
+                      "low_bid": 0,
+                      "close_bid": 0
+                    }
+                  ]
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = HistoricalOhlcResponse(
+            symbol: "string",
+            resolution: "string",
+            items: [
+                HistoricalOhlcCandle(
+                    time: 0,
+                    openAsk: 0,
+                    highAsk: 0,
+                    lowAsk: 0,
+                    closeAsk: 0,
+                    openBid: 0,
+                    highBid: 0,
+                    lowBid: 0,
+                    closeBid: 0
+                )
+            ]
+        )
+        let response = try await client.commodities.getHistoricalOhlc(
+            symbol: "GOLD",
+            resolution: .value86400,
+            start: 1797206400,
+            end: 1797552000,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getHistoricalOhlc2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "symbol": "symbol",
+                  "resolution": "resolution",
+                  "items": [
+                    {
+                      "time": 1,
+                      "open_ask": 1.1,
+                      "high_ask": 1.1,
+                      "low_ask": 1.1,
+                      "close_ask": 1.1,
+                      "open_bid": 1.1,
+                      "high_bid": 1.1,
+                      "low_bid": 1.1,
+                      "close_bid": 1.1
+                    },
+                    {
+                      "time": 1,
+                      "open_ask": 1.1,
+                      "high_ask": 1.1,
+                      "low_ask": 1.1,
+                      "close_ask": 1.1,
+                      "open_bid": 1.1,
+                      "high_bid": 1.1,
+                      "low_bid": 1.1,
+                      "close_bid": 1.1
+                    }
+                  ]
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = HistoricalOhlcResponse(
+            symbol: "symbol",
+            resolution: "resolution",
+            items: [
+                HistoricalOhlcCandle(
+                    time: 1,
+                    openAsk: 1.1,
+                    highAsk: 1.1,
+                    lowAsk: 1.1,
+                    closeAsk: 1.1,
+                    openBid: 1.1,
+                    highBid: 1.1,
+                    lowBid: 1.1,
+                    closeBid: 1.1
+                ),
+                HistoricalOhlcCandle(
+                    time: 1,
+                    openAsk: 1.1,
+                    highAsk: 1.1,
+                    lowAsk: 1.1,
+                    closeAsk: 1.1,
+                    openBid: 1.1,
+                    highBid: 1.1,
+                    lowBid: 1.1,
+                    closeBid: 1.1
+                )
+            ]
+        )
+        let response = try await client.commodities.getHistoricalOhlc(
+            symbol: "symbol",
+            resolution: .value5,
+            start: 1,
+            end: 1,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getHistoricalTicks1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "time": "2025-01-01T00:00:00Z",
+                      "ask": 0,
+                      "bid": 0,
+                      "mid": 0
+                    }
+                  ]
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CursorPageTCustomizedHistoricalRawTick(
+            items: [
+                HistoricalRawTick(
+                    time: try! Date("2025-01-01T00:00:00Z", strategy: .iso8601),
+                    ask: 0,
+                    bid: 0,
+                    mid: 0
+                )
+            ]
+        )
+        let response = try await client.commodities.getHistoricalTicks(
+            symbol: "GOLD",
+            start: 1797345000,
+            end: 1797345060,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getHistoricalTicks2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "items": [
+                    {
+                      "time": "2024-01-15T09:30:00Z",
+                      "ask": 1.1,
+                      "bid": 1.1,
+                      "mid": 1.1
+                    },
+                    {
+                      "time": "2024-01-15T09:30:00Z",
+                      "ask": 1.1,
+                      "bid": 1.1,
+                      "mid": 1.1
+                    }
+                  ],
+                  "total": 1,
+                  "current_page": "current_page",
+                  "current_page_backwards": "current_page_backwards",
+                  "previous_page": "previous_page",
+                  "next_page": "next_page"
+                }
+                """.utf8
+            )
+        )
+        let client = ApiClient(
+            baseURL: "https://api.fern.com",
+            apiKey: "<value>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CursorPageTCustomizedHistoricalRawTick(
+            items: [
+                HistoricalRawTick(
+                    time: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    ask: 1.1,
+                    bid: 1.1,
+                    mid: 1.1
+                ),
+                HistoricalRawTick(
+                    time: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    ask: 1.1,
+                    bid: 1.1,
+                    mid: 1.1
+                )
+            ],
+            total: Optional(Nullable<Int>.value(1)),
+            currentPage: Optional(Nullable<String>.value("current_page")),
+            currentPageBackwards: Optional(Nullable<String>.value("current_page_backwards")),
+            previousPage: Optional(Nullable<String>.value("previous_page")),
+            nextPage: Optional(Nullable<String>.value("next_page"))
+        )
+        let response = try await client.commodities.getHistoricalTicks(
+            symbol: "symbol",
+            start: 1,
+            end: 1,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 }

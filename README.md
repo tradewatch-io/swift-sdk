@@ -34,9 +34,12 @@ Want to test endpoints without writing code first? Use the [TradeWatch Interacti
 - Support channels: [https://tradewatch.io/docs/platform/support](https://tradewatch.io/docs/platform/support)
 
 ## Quick Start
-1. Create an API key in the [TradeWatch Dashboard](https://dash.tradewatch.io/register).
-2. Follow platform setup docs: [Getting started](https://tradewatch.io/docs/quickstart).
 
+1. [Create an API key](https://dash.tradewatch.io/register) and store it in the `TRADEWATCH_API_KEY` environment variable.
+2. Request a quote for `BTCUSD` and check the response before requesting historical data.
+3. For daily candles, use resolution `86400` and Unix seconds. The start is inclusive and the end is exclusive.
+
+[Try the request in API Explorer](https://dash.tradewatch.io/api-explorer) or [read the setup guide](https://tradewatch.io/docs/quickstart).
 
 ## Documentation
 
@@ -57,7 +60,7 @@ With Swift Package Manager (SPM), add the following to the top-level `dependenci
 
 ```swift
 dependencies: [
-    .package(url: "<git-url>", from: "0.1.0"),
+    .package(url: "https://github.com/tradewatch-io/swift-sdk.git", branch: "main"),
 ]
 ```
 
@@ -76,7 +79,7 @@ import Api
 private func main() async throws {
     let client = ApiClient(apiKey: "<value>")
 
-    _ = try await client.crypto.getQuote(symbol: "symbol")
+    _ = try await client.crypto.getQuote(symbol: "BTCUSD")
 }
 
 try await main()
@@ -185,6 +188,8 @@ On the other hand, contributions to the README are always very welcome!
 | Method | Required Params | Summary | Description |
 | --- | --- | --- | --- |
 | [`convert(from, to)`](https://tradewatch.io/docs/api-reference/currencies/conversion) | from, to | Conversion | Convert one symbol to another |
+| [`getHistoricalOhlc(symbol, resolution, start, end)`](https://tradewatch.io/docs/api-reference/currencies/get-historical-ohlc) | symbol, resolution, start, end | Get Historical Ohlc | Get historical OHLC candles for a symbol in a selected resolution and time range. |
+| [`getHistoricalTicks(symbol, start, end)`](https://tradewatch.io/docs/api-reference/currencies/get-historical-ticks) | symbol, start, end | Get Historical Ticks | Get raw historical ticks for a symbol in a selected time range using cursor pagination. |
 | [`getInsights()`](https://tradewatch.io/docs/api-reference/currencies/get-insights) | - | Get Insights | Get recent currencies insights. |
 | [`getQuote(symbol)`](https://tradewatch.io/docs/api-reference/currencies/last-quote) | symbol | Last Quote | Get the last quote tick for the provided symbol. |
 | [`getQuotes(symbols)`](https://tradewatch.io/docs/api-reference/currencies/last-quotes) | symbols | Last Quotes | Get the last quote tick for the provided symbols. |
@@ -196,6 +201,8 @@ On the other hand, contributions to the README are always very welcome!
 | --- | --- | --- | --- |
 | [`convert(from, to)`](https://tradewatch.io/docs/api-reference/crypto/conversion) | from, to | Conversion | Convert one symbol to another |
 | [`getExchanges()`](https://tradewatch.io/docs/api-reference/crypto/available-exchanges) | - | Available Exchanges | Get list of available cryptocurrency exchanges |
+| [`getHistoricalOhlc(symbol, resolution, start, end)`](https://tradewatch.io/docs/api-reference/crypto/get-historical-ohlc) | symbol, resolution, start, end | Get Historical Ohlc | Get historical OHLC candles for a symbol in a selected resolution and time range. |
+| [`getHistoricalTicks(symbol, start, end)`](https://tradewatch.io/docs/api-reference/crypto/get-historical-ticks) | symbol, start, end | Get Historical Ticks | Get raw historical ticks for a symbol in a selected time range using cursor pagination. |
 | [`getInsights()`](https://tradewatch.io/docs/api-reference/crypto/get-insights) | - | Get Insights | Get recent crypto insights. |
 | [`getQuote(symbol)`](https://tradewatch.io/docs/api-reference/crypto/last-quote) | symbol | Last Quote | Get the last quote tick for the provided symbol. |
 | [`getQuotes(symbols)`](https://tradewatch.io/docs/api-reference/crypto/last-quotes) | symbols | Last Quotes | Get the last quote tick for the provided symbols. |
@@ -205,6 +212,8 @@ On the other hand, contributions to the README are always very welcome!
 
 | Method | Required Params | Summary | Description |
 | --- | --- | --- | --- |
+| [`getHistoricalOhlc(symbol, resolution, start, end)`](https://tradewatch.io/docs/api-reference/indices/get-historical-ohlc) | symbol, resolution, start, end | Get Historical Ohlc | Get historical OHLC candles for a symbol in a selected resolution and time range. |
+| [`getHistoricalTicks(symbol, start, end)`](https://tradewatch.io/docs/api-reference/indices/get-historical-ticks) | symbol, start, end | Get Historical Ticks | Get raw historical ticks for a symbol in a selected time range using cursor pagination. |
 | [`getInsights()`](https://tradewatch.io/docs/api-reference/indices/get-insights) | - | Get Insights | Get recent indices insights. |
 | [`getQuote(symbol)`](https://tradewatch.io/docs/api-reference/indices/last-quote) | symbol | Last Quote | Get the last quote tick for the provided symbol. |
 | [`getQuotes(symbols)`](https://tradewatch.io/docs/api-reference/indices/last-quotes) | symbols | Last Quotes | Get the last quote tick for the provided symbols. |
@@ -231,6 +240,8 @@ On the other hand, contributions to the README are always very welcome!
 
 | Method | Required Params | Summary | Description |
 | --- | --- | --- | --- |
+| [`getHistoricalOhlc(symbol, resolution, start, end)`](https://tradewatch.io/docs/api-reference/commodities/get-historical-ohlc) | symbol, resolution, start, end | Get Historical Ohlc | Get historical OHLC candles for a symbol in a selected resolution and time range. |
+| [`getHistoricalTicks(symbol, start, end)`](https://tradewatch.io/docs/api-reference/commodities/get-historical-ticks) | symbol, start, end | Get Historical Ticks | Get raw historical ticks for a symbol in a selected time range using cursor pagination. |
 | [`getInsights()`](https://tradewatch.io/docs/api-reference/commodities/get-insights) | - | Get Insights | Get recent commodities insights. |
 | [`getQuote(symbol)`](https://tradewatch.io/docs/api-reference/commodities/last-quote) | symbol | Last Quote | Get the last quote tick for the provided symbol. |
 | [`getQuotes(symbols)`](https://tradewatch.io/docs/api-reference/commodities/last-quotes) | symbols | Last Quotes | Get the last quote tick for the provided symbols. |

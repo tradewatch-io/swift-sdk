@@ -11,7 +11,7 @@ import Api
                 {
                   "items": [
                     {
-                      "symbol": "symbol",
+                      "symbol": "string",
                       "ask": 1.23456,
                       "bid": 1.23456,
                       "mid": 1.23456,
@@ -30,7 +30,7 @@ import Api
         let expectedResponse = LastQuotes(
             items: [
                 LastQuote(
-                    symbol: "symbol",
+                    symbol: "string",
                     ask: 1.23456,
                     bid: 1.23456,
                     mid: 1.23456,
@@ -39,7 +39,8 @@ import Api
             ]
         )
         let response = try await client.stocks.getQuotes(
-            symbols: "symbols",
+            symbols: "AAPL,MSFT",
+            precision: 2,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -107,7 +108,7 @@ import Api
             body: Data(
                 """
                 {
-                  "symbol": "symbol",
+                  "symbol": "string",
                   "ask": 1.23456,
                   "bid": 1.23456,
                   "mid": 1.23456,
@@ -122,14 +123,15 @@ import Api
             urlSession: stub.urlSession
         )
         let expectedResponse = LastQuote(
-            symbol: "symbol",
+            symbol: "string",
             ask: 1.23456,
             bid: 1.23456,
             mid: 1.23456,
             timestamp: 1704882030
         )
         let response = try await client.stocks.getQuote(
-            symbol: "symbol",
+            symbol: "AAPL",
+            precision: 2,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -840,13 +842,13 @@ import Api
                 """
                 [
                   {
-                    "open_time": "2025-01-01T00:00:00Z",
-                    "holiday_name": "string",
+                    "mic": "string",
                     "date": "string",
-                    "is_early_close": false,
-                    "close_time": "2025-01-01T00:00:00Z",
                     "day_of_week": "string",
-                    "mic": "string"
+                    "is_early_close": false,
+                    "open_time": "2025-01-01T00:00:00Z",
+                    "close_time": "2025-01-01T00:00:00Z",
+                    "holiday_name": "string"
                   }
                 ]
                 """.utf8
@@ -859,13 +861,13 @@ import Api
         )
         let expectedResponse = [
             TradingHoursResponse(
-                openTime: try! Date("2025-01-01T00:00:00Z", strategy: .iso8601),
-                holidayName: Nullable<String>.value("string"),
+                mic: "string",
                 date: "string",
-                isEarlyClose: false,
-                closeTime: try! Date("2025-01-01T00:00:00Z", strategy: .iso8601),
                 dayOfWeek: "string",
-                mic: "string"
+                isEarlyClose: false,
+                openTime: try! Date("2025-01-01T00:00:00Z", strategy: .iso8601),
+                closeTime: try! Date("2025-01-01T00:00:00Z", strategy: .iso8601),
+                holidayName: Nullable<String>.value("string")
             )
         ]
         let response = try await client.stocks.getTradingHours(
@@ -983,8 +985,8 @@ import Api
         ]
         let response = try await client.stocks.getMarketHolidays(
             mic: "XNYS",
-            start: CalendarDate("2026-02-17")!,
-            end: CalendarDate("2026-02-24")!,
+            start: CalendarDate("2026-02-20")!,
+            end: CalendarDate("2026-02-27")!,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -1125,19 +1127,19 @@ import Api
             body: Data(
                 """
                 {
-                  "symbol": "symbol",
-                  "resolution": "resolution",
+                  "symbol": "string",
+                  "resolution": "string",
                   "items": [
                     {
-                      "time": 1,
-                      "open_ask": 1.1,
-                      "high_ask": 1.1,
-                      "low_ask": 1.1,
-                      "close_ask": 1.1,
-                      "open_bid": 1.1,
-                      "high_bid": 1.1,
-                      "low_bid": 1.1,
-                      "close_bid": 1.1
+                      "time": 0,
+                      "open_ask": 0,
+                      "high_ask": 0,
+                      "low_ask": 0,
+                      "close_ask": 0,
+                      "open_bid": 0,
+                      "high_bid": 0,
+                      "low_bid": 0,
+                      "close_bid": 0
                     }
                   ]
                 }
@@ -1150,27 +1152,27 @@ import Api
             urlSession: stub.urlSession
         )
         let expectedResponse = HistoricalOhlcResponse(
-            symbol: "symbol",
-            resolution: "resolution",
+            symbol: "string",
+            resolution: "string",
             items: [
                 HistoricalOhlcCandle(
-                    time: 1,
-                    openAsk: 1.1,
-                    highAsk: 1.1,
-                    lowAsk: 1.1,
-                    closeAsk: 1.1,
-                    openBid: 1.1,
-                    highBid: 1.1,
-                    lowBid: 1.1,
-                    closeBid: 1.1
+                    time: 0,
+                    openAsk: 0,
+                    highAsk: 0,
+                    lowAsk: 0,
+                    closeAsk: 0,
+                    openBid: 0,
+                    highBid: 0,
+                    lowBid: 0,
+                    closeBid: 0
                 )
             ]
         )
         let response = try await client.stocks.getHistoricalOhlc(
-            symbol: "symbol",
-            resolution: .value5,
-            start: 1,
-            end: 1,
+            symbol: "AAPL",
+            resolution: .value86400,
+            start: 1797206400,
+            end: 1797552000,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -1263,17 +1265,12 @@ import Api
                 {
                   "items": [
                     {
-                      "time": "2024-01-15T09:30:00Z",
-                      "ask": 1.1,
-                      "bid": 1.1,
-                      "mid": 1.1
+                      "time": "2025-01-01T00:00:00Z",
+                      "ask": 0,
+                      "bid": 0,
+                      "mid": 0
                     }
-                  ],
-                  "total": 1,
-                  "current_page": "current_page",
-                  "current_page_backwards": "current_page_backwards",
-                  "previous_page": "previous_page",
-                  "next_page": "next_page"
+                  ]
                 }
                 """.utf8
             )
@@ -1286,22 +1283,17 @@ import Api
         let expectedResponse = CursorPageTCustomizedHistoricalRawTick(
             items: [
                 HistoricalRawTick(
-                    time: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    ask: 1.1,
-                    bid: 1.1,
-                    mid: 1.1
+                    time: try! Date("2025-01-01T00:00:00Z", strategy: .iso8601),
+                    ask: 0,
+                    bid: 0,
+                    mid: 0
                 )
-            ],
-            total: Optional(Nullable<Int>.value(1)),
-            currentPage: Optional(Nullable<String>.value("current_page")),
-            currentPageBackwards: Optional(Nullable<String>.value("current_page_backwards")),
-            previousPage: Optional(Nullable<String>.value("previous_page")),
-            nextPage: Optional(Nullable<String>.value("next_page"))
+            ]
         )
         let response = try await client.stocks.getHistoricalTicks(
-            symbol: "symbol",
-            start: 1,
-            end: 1,
+            symbol: "AAPL",
+            start: 1797345000,
+            end: 1797345060,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
